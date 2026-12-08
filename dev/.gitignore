@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+*.log
+results/*
+!results/COMPARISON.md
+!results/competitor_bench.json
+.DS_Store

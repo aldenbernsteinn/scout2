@@ -1,0 +1,5 @@
+# Production deploy excludes dev/ — training scripts, datasets, probes,
+# bench tools, results history, JS browser harness, Python venv, Node deps.
+# The runtime image only needs the Rust crate, the model JSON, the Python
+# wrapper, and the tests. Everything in dev/ is research infrastructure.
+dev/

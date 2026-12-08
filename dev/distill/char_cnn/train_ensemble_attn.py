@@ -1,0 +1,24 @@
+import random, sys
+from pathlib import Path
+import numpy as np, torch
+ROOT = Path(__file__).parent
+SEEDS = [11, 23, 37, 49, 61, 73, 79, 83, 89, 97]
+
+def main():
+    out_dir = ROOT / "trained_ensemble"
+    out_dir.mkdir(exist_ok=True)
+    sys.path.insert(0, str(ROOT))
+    for i, seed in enumerate(SEEDS):
+        print(f"\n{'='*60}\nMember {i+1}/{len(SEEDS)} seed={seed}\n{'='*60}")
+        random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+        if "train_attn" in sys.modules: del sys.modules["train_attn"]
+        import train_attn
+        train_attn.main()
+        src = ROOT / "trained" / "char_cnn.npz"
+        dst = out_dir / f"member_{i}.npz"
+        if dst.exists(): dst.unlink()
+        src.rename(dst)
+        print(f"  saved -> {dst}")
+
+if __name__ == "__main__":
+    main()

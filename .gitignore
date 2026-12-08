@@ -1,0 +1,21 @@
+# venvs / deps
+dev/.venv/
+dev/node_modules/
+
+# datasets / models / training artifacts (large, regeneratable)
+dev/data/
+dev/models/
+dev/results/*
+!dev/results/COMPARISON.md
+!dev/results/competitor_bench.json
+dev/distill/**/trained_ensemble*/
+dev/distill/**/trained/
+dev/distill/teacher_logits/
+
+# build artifacts
+**/target/
+**/__pycache__/
+**/*.pyc
+*.so
+*.dylib
+.pytest_cache/
